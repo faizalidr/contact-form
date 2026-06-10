@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <meta name="description" content="Get in touch with us. We'd love to hear from you.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --focus-ring: rgba(59, 130, 246, 0.5);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--border-color);
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            margin-top: 0;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 600;
+            text-align: center;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.025em;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #475569;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+        
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        #msg {
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--success-color);
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        #msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact us</h1>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" id="submitBtn">Send</button>
+        </form>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        // Set the deployment ID and Apps Script Web App URL below
+        const APP_ID = "AKfycbygbqd4KIPNMzYd9rreCnMjLuc9q9Kb-XFdyGmWeb5Hg7Az-bzHSSTSfW1WbWEQJqGxHg";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygbqd4KIPNMzYd9rreCnMjLuc9q9Kb-XFdyGmWeb5Hg7Az-bzHSSTSfW1WbWEQJqGxHg/exec";
+
+        const form = document.getElementById('contactForm');
+        const msgEl = document.getElementById('msg');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Check if URL is updated
+            if (SCRIPT_URL === "<paste the Web app URL here>" || !SCRIPT_URL.startsWith("http")) {
+                msgEl.style.color = "var(--error-color)";
+                msgEl.textContent = "Please update the Apps Script URL in the source code.";
+                msgEl.classList.add('show');
+                return;
+            }
+
+            // Build a JSON body from the form fields
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Set UI to loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            msgEl.classList.remove('show');
+            msgEl.style.color = "var(--success-color)";
+
+            try {
+                // Fire and forget request to Apps Script
+                await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify(data)
+                });
+
+                // Assuming success immediately due to opaque response
+                msgEl.textContent = "Thanks! We'll get back to you.";
+                msgEl.classList.add('show');
+                form.reset();
+            } catch (err) {
+                console.error("Submission error:", err);
+                msgEl.style.color = "var(--error-color)";
+                msgEl.textContent = "An error occurred. Please try again later.";
+                msgEl.classList.add('show');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Send";
+            }
+        });
+    </script>
+</body>
+</html>
